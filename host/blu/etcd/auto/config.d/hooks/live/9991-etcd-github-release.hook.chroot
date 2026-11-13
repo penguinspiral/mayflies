@@ -1,0 +1,19 @@
+#!/bin/bash
+#
+# Downloads etcd from GitHub and extracts etc{,ctl,utl} binaries to /usr/bin
+
+set -euo pipefail
+
+# https://etcd.io/docs/v3.7/install/
+wget --no-verbose --output-document "/tmp/${MAYFLIES_ETCD_ARCHIVE}" "${MAYFLIES_ETCD_URI}"
+sha256sum --check <<< "${MAYFLIES_ETCD_SHA256} /tmp/${MAYFLIES_ETCD_ARCHIVE}"
+
+# Documentation omitted, see: https://github.com/etcd-io/etcd/tree/v3.7.2/Documentation
+tar --extract --file "/tmp/${MAYFLIES_ETCD_ARCHIVE}" \
+    --directory /usr/bin/ \
+    --strip-components=1 \
+    "${MAYFLIES_ETCD_DIST}/etcd" \
+    "${MAYFLIES_ETCD_DIST}/etcdctl" \
+    "${MAYFLIES_ETCD_DIST}/etcdutl"
+
+rm --force "/tmp/${MAYFLIES_ETCD_ARCHIVE}"
