@@ -1,0 +1,18 @@
+#!/bin/bash
+#
+# Create a dedicated, unprivileged 'etcd' system user
+
+set -euo pipefail
+
+# Extends Debian GNU/Linux's 'etcd-server' package `postinst` script
+adduser --system \
+        --group \
+        --disabled-login \
+        --disabled-password \
+        --home /var/lib/etcd \
+        --verbose \
+        etcd
+
+# SYS_DIR_MODE defaults to 0755 in /etc/adduser.conf
+# Avoid global adduser(8) configuration modifications
+chmod 700 /var/lib/etcd
