@@ -16,3 +16,9 @@ adduser --system \
 # SYS_DIR_MODE defaults to 0755 in /etc/adduser.conf
 # Avoid global adduser(8) configuration modifications
 chmod 700 /var/lib/etcd
+
+# systemd-creds(1) secrets shared with etcd.service have file access controls
+# Set & Run etcd utilities as the 'etcd' user to access the secret(s)
+# Note: This is a non-standard configuration workaround, do not productionalise!
+chown etcd:root /usr/bin/etcd{c,u}tl
+chmod 4755 /usr/bin/etcd{c,u}tl
