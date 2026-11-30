@@ -40,3 +40,13 @@ ETCD_TLS_MIN_VERSION=TLS1.3
 # https://etcd.io/docs/v3.7/op-guide/configuration/#logging
 #
 ETCD_LOG_LEVEL=debug
+
+#
+# Distributed tracing
+# Requires OpenTelemetry: https://opentelemetry.io/docs/collector/getting-started/
+# https://etcd.io/docs/v3.7/op-guide/configuration/#distributed-tracing
+#
+ETCD_ENABLE_DISTRIBUTED_TRACING=true
+ETCD_DISTRIBUTED_TRACING_INSTANCE_ID=blu
+# Collect 10% samples (per million)
+ETCD_DISTRIBUTED_TRACING_SAMPLING_RATE=100000
