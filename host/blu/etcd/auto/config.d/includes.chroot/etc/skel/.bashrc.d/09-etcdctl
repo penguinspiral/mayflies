@@ -1,0 +1,5 @@
+# Ref: https://github.com/etcd-io/etcd/blob/main/etcdctl/README.md
+export ETCDCTL_ENDPOINTS=https://127.0.0.1:2379
+export ETCDCTL_CACERT=/etc/ssl/certs/ca-certificates.crt
+export ETCDCTL_CERT=/etc/ssl/certs/blu-etcd-client.pem
+export ETCDCTL_KEY=/run/credentials/etcd.service/blu.key.pem
