@@ -13,3 +13,9 @@ ETCD_SNAPSHOT_COUNT=100000
 ETCD_MEMORY_MLOCK=true
 # 8GiB (max) https://etcd.io/docs/v3.7/dev-guide/limit/#storage-size-limit
 ETCD_QUOTA_BACKEND_BYTES=8589934592
+
+#
+# Cluster (single node)
+#
+ETCD_ADVERTISE_CLIENT_URLS=https://127.0.0.1:2379
+ETCD_LISTEN_CLIENT_URLS=https://127.0.0.1:2379
