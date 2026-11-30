@@ -34,3 +34,9 @@ ETCD_CERT_FILE=/etc/ssl/certs/blu-etcd-server.pem
 ETCD_TRUSTED_CA_FILE=/etc/ssl/certs/Mayflies_Root_CA.pem
 ETCD_CLIENT_CERT_AUTH=true
 ETCD_TLS_MIN_VERSION=TLS1.3
+
+#
+# Logging
+# https://etcd.io/docs/v3.7/op-guide/configuration/#logging
+#
+ETCD_LOG_LEVEL=debug
