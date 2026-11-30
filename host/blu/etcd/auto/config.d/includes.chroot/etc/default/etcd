@@ -3,3 +3,13 @@
 ## available options.
 ##
 ## Use environment to override, for example: ETCD_NAME=default
+
+#
+# Member
+#
+ETCD_SNAPSHOT_COUNT=100000
+# mlock(2) ensures virtual memory pages cannot be swapped to disk
+# Ensure that RLIMIT_MEMLOCK is sufficient
+ETCD_MEMORY_MLOCK=true
+# 8GiB (max) https://etcd.io/docs/v3.7/dev-guide/limit/#storage-size-limit
+ETCD_QUOTA_BACKEND_BYTES=8589934592
