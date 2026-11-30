@@ -24,3 +24,12 @@ ETCD_LISTEN_CLIENT_HTTP_URLS=https://127.0.0.1:2378
 ETCD_ADVERTISE_CLIENT_URLS=https://127.0.0.1:2379
 ETCD_AUTO_COMPACTION_MODE=periodic
 ETCD_AUTO_COMPACTION_RETENTION=5m
+
+#
+# Security
+#
+ETCD_KEY_FILE=/run/credentials/etcd.service/blu.key.pem
+ETCD_CERT_FILE=/etc/ssl/certs/blu-etcd-server.pem
+ETCD_TRUSTED_CA_FILE=/etc/ssl/certs/ca-certificates.crt
+ETCD_CLIENT_CERT_AUTH=true
+ETCD_TLS_MIN_VERSION=TLS1.3
