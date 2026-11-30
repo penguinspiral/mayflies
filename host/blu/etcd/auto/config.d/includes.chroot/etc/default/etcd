@@ -28,3 +28,8 @@ ETCD_CERT_FILE=/etc/ssl/certs/blu-etcd-server.pem
 ETCD_TRUSTED_CA_FILE=/etc/ssl/certs/ca-certificates.crt
 ETCD_CLIENT_CERT_AUTH=true
 ETCD_TLS_MIN_VERSION=TLS1.3
+
+#
+# Logging
+#
+ETCD_LOG_LEVEL=debug
