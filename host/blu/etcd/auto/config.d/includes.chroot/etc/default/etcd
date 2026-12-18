@@ -42,6 +42,13 @@ ETCD_TLS_MIN_VERSION=TLS1.3
 ETCD_LOG_LEVEL=debug
 
 #
+# Features
+# https://etcd.io/docs/v3.7/op-guide/configuration/#features
+#
+ETCD_BOOTSTRAP_DEFRAG_THRESHOLD_MEGABYTES=1
+ETCD_CORRUPT_CHECK_TIME=4h
+
+#
 # Distributed tracing
 # Requires OpenTelemetry: https://opentelemetry.io/docs/collector/getting-started/
 # https://etcd.io/docs/v3.7/op-guide/configuration/#distributed-tracing
