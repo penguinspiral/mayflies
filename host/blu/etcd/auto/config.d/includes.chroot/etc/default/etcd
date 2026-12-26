@@ -47,6 +47,13 @@ ETCD_LOG_LEVEL=debug
 #
 ETCD_BOOTSTRAP_DEFRAG_THRESHOLD_MEGABYTES=1
 ETCD_CORRUPT_CHECK_TIME=4h
+ETCD_COMPACT_HASH_CHECK_TIME=1m
+
+#
+# Feature Gates
+# https://etcd.io/docs/v3.7/op-guide/configuration/#feature-gates
+#
+ETCD_FEATURE_GATES="InitialCorruptCheck=true,CompactHashCheck=true,StopGRPCServiceOnDefrag=true"
 
 #
 # Distributed tracing
