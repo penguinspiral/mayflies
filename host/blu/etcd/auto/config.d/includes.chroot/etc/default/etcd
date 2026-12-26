@@ -56,6 +56,14 @@ ETCD_COMPACT_HASH_CHECK_TIME=1m
 ETCD_FEATURE_GATES="InitialCorruptCheck=true,CompactHashCheck=true,StopGRPCServiceOnDefrag=true"
 
 #
+# Profiling & monitoring
+# https://etcd.io/docs/v3.7/op-guide/configuration/#profiling-and-monitoring
+#
+ETCD_ENABLE_PPROF=true
+ETCD_METRICS=extensive
+ETCD_LISTEN_METRICS_URLS=https://127.0.0.1:2381
+
+#
 # Distributed tracing
 # Requires OpenTelemetry: https://opentelemetry.io/docs/collector/getting-started/
 # https://etcd.io/docs/v3.7/op-guide/configuration/#distributed-tracing
