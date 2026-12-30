@@ -1,0 +1,3 @@
+# Permit reading systemd-creds(7) as a privileged user
+# Preserve ETCDCTL_* environment variables
+Defaults!/usr/bin/etcdctl !env_reset
