@@ -14,6 +14,8 @@ defenses
 DIRTRIM
 dmsetup
 envsubst
+etcdctl
+etcdutl
 favor
 FHWSA
 Forky
@@ -22,14 +24,17 @@ hostkey
 ifup
 igpu
 inxi
+Jotty
 linters
 MEDIATEK
 Megatrends
 Meigao
 Meigh
+MEMLOCK
 memtest
 Minisforum
 mkpasswd
+mlock
 Mobo
 netbash
 netboot
@@ -45,6 +50,7 @@ recursor
 repart
 resolv
 rfkill
+RLIMIT
 rootfs
 shellcheck
 shfmt
