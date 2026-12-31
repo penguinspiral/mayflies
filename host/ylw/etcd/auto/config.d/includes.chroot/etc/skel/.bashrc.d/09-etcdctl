@@ -1,0 +1,8 @@
+# Ref: https://github.com/etcd-io/etcd/blob/main/etcdctl/README.md
+export ETCDCTL_ENDPOINTS=https://127.0.0.1:2379
+export ETCDCTL_CACERT=/etc/ssl/certs/ca-certificates.crt
+export ETCDCTL_CERT=/etc/ssl/certs/ylw-etcd-client.pem
+export ETCDCTL_KEY=/run/credentials/etcd.service/ylw.key.pem
+
+alias etcdctl='sudo --user etcd etcdctl'
+alias etcdutl='sudo --user etcd etcdutl'
