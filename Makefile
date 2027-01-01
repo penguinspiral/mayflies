@@ -21,6 +21,12 @@ BUILD_HOSTNAME_ENV_FILE := $(BUILD_HOSTNAME_DIR)/host.env
 BUILD_TARGET_DIR        := $(BUILD_HOSTNAME_DIR)/$(BUILD_TARGET)
 BUILD_TARGET_ENV_FILE   := $(BUILD_TARGET_DIR)/target.env
 
+# "Special" targets (suffixed with '-cluster') source cluster configuration
+BUILD_TARGET_CLUSTER_SUFFIX := -cluster
+BUILD_TARGET_IS_CLUSTER     := $(filter %$(BUILD_TARGET_CLUSTER_SUFFIX),$(BUILD_TARGET))
+BUILD_CLUSTER_DIR           := $(REPO_ROOT)/cluster/$(BUILD_TARGET)
+BUILD_CLUSTER_ENV_FILE      := $(BUILD_CLUSTER_DIR)/cluster.env
+
 # Handle case whereby host and/or target is not managed in Git currently
 # Supports explicit override at build-time
 BUILD_TARGET_COMMIT_SHA_CMD := $(shell git log --max-count=1 --pretty=format:"%h" -- $(BUILD_TARGET_DIR))
@@ -54,6 +60,9 @@ CRI_OPTS := --rm \
 ifneq (,$(wildcard $(BUILD_HOSTNAME_ENV_FILE)))
     CRI_OPTS += --env-file $(BUILD_HOSTNAME_ENV_FILE)
 endif
+ifneq (,$(and $(BUILD_TARGET_IS_CLUSTER),$(wildcard $(BUILD_CLUSTER_ENV_FILE))))
+    CRI_OPTS += --env-file $(BUILD_CLUSTER_ENV_FILE)
+endif
 ifneq (,$(wildcard $(BUILD_TARGET_ENV_FILE)))
     CRI_OPTS += --env-file $(BUILD_TARGET_ENV_FILE)
 endif
@@ -80,6 +89,9 @@ ifneq ($(MAKECMDGOALS),help)
     $(call check_defined, BUILD_TARGET, "Missing target! Exiting.")
     $(call check_path, $(BUILD_HOSTNAME_DIR), "Missing host! Exiting.")
     $(call check_path, $(BUILD_TARGET_DIR), "Missing target! Exiting.")
+    ifneq (,$(BUILD_TARGET_IS_CLUSTER))
+        $(call check_path, $(BUILD_CLUSTER_DIR), "Missing cluster! Exiting.")
+    endif
 endif
 
 config:        ## Render build-time configurations
